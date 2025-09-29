@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CRUD</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poetsen+One&display=swap" rel="stylesheet">
+    <link rel="shortcut icon" href="images/favicon_io/favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" href="css/all.min.css">
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/index.css">
+</head>
+
+<body>
+
+
+    <section class="crud">
+        <div class="container crud-form bg-light p-3 my-4 rounded ">
+            <h1 class="text-center">CRUD SYSTEM 🍂</h1>
+
+
+            <div class="form-floating my-1">
+                <input oninput="validation(this)" type="text" class="form-control" id="productName" placeholder="">
+                <p class="text-danger d-none">name is incorect</p>
+                <label for="productName">Product Name </label>
+            </div>
+
+            <div class="form-floating my-1">
+                <input oninput="validation(this)" type="number" class="form-control" id="productPrice" placeholder="">
+                <p class="text-danger d-none">price should be atlest 1000</p>
+                <label for="productPrice">Product Price </label>
+            </div>
+
+            <div class="form-floating my-1">
+                <input onchange="validation(this)" list="category" type="text" class="form-control" id="productCategory"
+                    placeholder="">
+                <p class="text-danger d-none">choose one of the category list</p>
+                <label for="productCategory">Product Category </label>
+                <datalist id="category">
+                    <option value="TV" />
+                    <option value="Mobile" />
+                    <option value="Screens" />
+                    <option value="Laptop" />
+                    <option value="Electronic" />
+                </datalist>
+            </div>
+
+            <div class="form-floating my-1">
+                <textarea oninput="validation(this)" style="height: 100px;" class="form-control" id="productDescription"
+                    placeholder=""></textarea>
+                <p class="text-danger d-none">Description should be under 100 characters</p>
+                <label for="productDescription">Product Description </label>
+            </div>
+
+            <div class="form-floating my-1">
+                <input onchange="validation(this)" type="file" class="form-control" id="productImage" placeholder="">
+                <p class="text-danger d-none">image should be jpg, jpeg, png, svg</p>
+                <label for="productImage">Product Image </label>
+            </div>
+
+            <div class="mt-3">
+                <button onclick="addproduct()" id="btnAdd" class="btn btn-outline-dark w-100">+Add Product</button>
+                <button onclick="UpdateProduct()" id="btnupdate" class="btn d-none btn-outline-warning w-100">update
+                    Product</button>
+            </div>
+
+        </div>
+    </section>
+    <section class="crud-display">
+        <input oninput="search(this.value)" type="text" class="form-control mx-auto w-50" id="searchInput"
+            placeholder="Search by product name ...">
+        <div class="container">
+            <div class="row" id="row">
+                
+            </div>
+        </div>
+    </section>
+
+
+
+    <script src="js/bootstrap.bundle.min.js"></script>
+    <script src="js/backup.js"></script>
+</body>
+
+</html>
